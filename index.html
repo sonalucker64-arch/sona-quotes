@@ -1,102 +1,341 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sona Quotes</title>
+<meta name="theme-color" content="#b51220">
+<title>SONA QUOTES 2.0</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090909;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
 }
 header{
- background:#b51220;padding:25px;
- font-size:27px;font-weight:bold;
+ background:linear-gradient(135deg,#65000a,#c9182b);
+ padding:24px 15px;
+ text-align:center;
 }
-header p{font-size:13px}
-nav{padding:15px}
+header h1{margin:0;font-size:29px}
+header p{margin:8px 0 0;color:#ffe1e1}
+.container{max-width:700px;margin:auto;padding:15px}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+}
 button{
- background:#b51220;color:white;
- border:0;padding:11px 15px;
- border-radius:20px;margin:5px;
+ background:#b51220;color:white;border:0;
+ padding:11px 15px;border-radius:10px;
+ margin:4px;cursor:pointer;font-size:14px;
+}
+button:active{transform:scale(.97)}
+button.active{background:#fff;color:#b51220}
+input{
+ width:100%;padding:14px;margin:14px 0;
+ border:1px solid #b51220;border-radius:12px;
+ background:#1b1b1b;color:white;font-size:16px;
+}
+.categories{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ margin:12px 0;
 }
 .card{
- margin:20px;padding:30px 18px;
- background:#1b1b1b;border:1px solid #b51220;
- border-radius:18px;
+ background:#191919;border:1px solid #b51220;
+ border-radius:18px;padding:23px 15px;
+ margin:15px 0;text-align:center;
 }
-h2{color:#ff5260}
-#quote{font-size:23px;line-height:1.7}
-footer{color:#888;margin:35px}
+.card h2{color:#ff5260}
+#quote{font-size:23px;line-height:1.7;white-space:pre-line}
+#english{color:#ccc;line-height:1.6;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center}
+.section-title{color:#ff5260;margin-top:25px}
+.small{color:#999;font-size:13px}
+#results .item{
+ background:#191919;padding:14px;margin:9px 0;
+ border-radius:12px;border:1px solid #333;
+}
+footer{text-align:center;color:#888;padding:25px}
+.hidden{display:none}
 </style>
 </head>
+
 <body>
 
 <header>
-❤️ SONA QUOTES
-<p>शब्द जो दिल को छू जाएँ</p>
+<h1>❤️ SONA QUOTES</h1>
+<p>शब्द जो दिल को छू जाएँ | Words that touch the heart</p>
+<div class="small">VERSION 2.0</div>
 </header>
 
-<nav>
-<button onclick="show('प्रेरणा')">प्रेरणा</button>
-<button onclick="show('महादेव')">महादेव</button>
-<button onclick="show('शायरी')">शायरी</button>
-<button onclick="show('ज़िंदगी')">ज़िंदगी</button>
-</nav>
+<div class="container">
 
-<div class="card">
-<h2 id="heading">प्रेरणा</h2>
-<p id="quote">छोटे कदम भी मंज़िल तक पहुँचाते हैं,
-बस चलते रहने का हौसला रखो।</p>
-<button onclick="nextQuote()">अगला विचार</button>
-<button onclick="copyQuote()">कॉपी करें</button>
+<div class="top">
+ <strong>Welcome to SONA QUOTES</strong>
+ <button onclick="toggleLanguage()" id="langBtn">हिंदी + English</button>
 </div>
 
-<footer>Made with ❤️ by Sona</footer>
+<input id="search" type="search"
+placeholder="🔍 Search Quotes / विचार खोजें..."
+oninput="searchQuotes()">
+
+<h3 class="section-title">📚 Categories / श्रेणियाँ</h3>
+
+<div class="categories">
+ <button onclick="showCategory('प्रेरणा',this)" class="active">प्रेरणा</button>
+ <button onclick="showCategory('महादेव',this)">महादेव</button>
+ <button onclick="showCategory('शायरी',this)">शायरी</button>
+ <button onclick="showCategory('ज़िंदगी',this)">ज़िंदगी</button>
+ <button onclick="showCategory('सफलता',this)">सफलता</button>
+</div>
+
+<div class="card">
+ <div class="small">🌅 DAILY QUOTE / आज का विचार</div>
+ <h2 id="dailyHi"></h2>
+ <p id="dailyEn"></p>
+ <button onclick="shareDaily()">📲 Share Daily Quote</button>
+</div>
+
+<div class="card">
+ <h2 id="heading">प्रेरणा</h2>
+ <p id="quote">छोटे कदम भी मंज़िल तक पहुँचाते हैं।</p>
+ <p id="english"></p>
+
+ <div class="actions">
+  <button onclick="nextQuote()">अगला विचार ➜</button>
+  <button onclick="copyQuote()">📋 Copy</button>
+  <button onclick="shareQuote()">📲 Share</button>
+  <button onclick="favoriteQuote()" id="favBtn">🤍 Favorite</button>
+ </div>
+</div>
+
+<div class="top">
+ <h3 class="section-title">❤️ My Favorites</h3>
+ <button onclick="showFavorites()">Favorites देखें</button>
+</div>
+
+<div id="results"></div>
+
+<footer>
+❤️ Made with Love by SONA
+<p>SONA QUOTES 2.0 | Keep Reading, Keep Growing</p>
+</footer>
+
+</div>
 
 <script>
 const data={
 "प्रेरणा":[
-"हार मत मानो, हर नया दिन एक नया अवसर है।",
-"सपने वही सच होते हैं जिनके लिए मेहनत की जाती है।"
+["हार मत मानो, हर नया दिन एक नया अवसर है।","Never give up, every new day is a new opportunity."],
+["सपने वही सच होते हैं जिनके लिए मेहनत की जाती है।","Dreams come true when you work for them."],
+["छोटे कदम भी मंज़िल तक पहुँचाते हैं।","Small steps can lead you to great destinations."],
+["खुद पर विश्वास रखो, रास्ते बनते चले जाएँगे।","Believe in yourself and paths will open."],
+["मेहनत कभी बेकार नहीं जाती।","Hard work never goes to waste."]
 ],
 "महादेव":[
-"मन में महादेव और दिल में विश्वास रखो।",
-"भोलेनाथ सही राह पर चलने की शक्ति देना।"
+["मन में महादेव और दिल में विश्वास रखो।","Keep Mahadev in your heart and faith in your soul."],
+["भोलेनाथ सही राह पर चलने की शक्ति देना।","Mahadev, give me strength to walk the right path."],
+["जहाँ विश्वास है, वहाँ महादेव का आशीर्वाद है।","Where there is faith, Mahadev's blessings are there."],
+["महादेव का नाम ही मन को सुकून देता है।","The name of Mahadev brings peace to the heart."],
+["हर मुश्किल में भोलेनाथ पर भरोसा रखो।","Trust Bholenath through every challenge."]
 ],
 "शायरी":[
-"खामोशी भी कभी-कभी बहुत कुछ कहती है।",
-"मुस्कुराते रहो, सफर खूबसूरत बनेगा।"
+["खामोशी भी कभी-कभी बहुत कुछ कहती है।","Sometimes silence says more than words."],
+["मुस्कुराते रहो, सफर खूबसूरत बनेगा।","Keep smiling, and the journey becomes beautiful."],
+["कुछ बातें लफ़्ज़ों से नहीं, एहसासों से समझी जाती हैं।","Some things are understood through feelings, not words."],
+["वक्त बदलता है और कहानियाँ भी।","Time changes, and so do stories."],
+["दिल साफ रखो, पहचान अपने आप बन जाएगी।","Keep your heart pure; your identity will follow."]
 ],
 "ज़िंदगी":[
-"ज़िंदगी हर दिन कुछ नया सिखाती है।",
-"सुकून छोटी-छोटी खुशियों में मिलता है।"
+["ज़िंदगी हर दिन कुछ नया सिखाती है।","Life teaches us something new every day."],
+["सुकून छोटी-छोटी खुशियों में मिलता है।","Peace is found in little moments of joy."],
+["हर दिन एक नई शुरुआत है।","Every day is a new beginning."],
+["खुश रहना भी एक खूबसूरत कला है।","Being happy is a beautiful art."],
+["अपने सफर की तुलना किसी और से मत करो।","Do not compare your journey with someone else's."]
+],
+"सफलता":[
+["सफलता धैर्य और मेहनत से मिलती है।","Success comes through patience and hard work."],
+["लक्ष्य पर ध्यान दो, शोर पर नहीं।","Focus on your goals, not the noise."],
+["सीखते रहो, आगे बढ़ते रहो।","Keep learning and keep moving forward."],
+["अनुशासन सपनों को हकीकत बनाता है।","Discipline turns dreams into reality."],
+["अपनी कोशिश पर भरोसा रखो।","Trust your efforts."]
 ]
 };
+
 let category="प्रेरणा";
 let index=0;
+let language="both";
+let favorites=JSON.parse(localStorage.getItem("sonaFavorites")||"[]");
 
-function show(c){
+function currentQuote(){
+ return data[category][index];
+}
+
+function update(){
+ document.getElementById("heading").innerText=category;
+ document.getElementById("quote").innerText=currentQuote()[0];
+ document.getElementById("english").innerText=
+ language==="hindi"?"":currentQuote()[1];
+ document.getElementById("favBtn").innerText=
+ isFavorite()?"❤️ Favorited":"🤍 Favorite";
+ document.getElementById("quote").style.display=
+ language==="english"?"none":"block";
+ document.getElementById("english").style.display=
+ language==="hindi"?"none":"block";
+}
+
+function showCategory(c,btn){
  category=c;
  index=0;
+ document.querySelectorAll(".categories button")
+ .forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
  update();
+ document.getElementById("results").innerHTML="";
 }
+
 function nextQuote(){
  index=(index+1)%data[category].length;
  update();
 }
-function update(){
- document.getElementById("heading").innerText=category;
- document.getElementById("quote").innerText=data[category][index];
+
+function toggleLanguage(){
+ language=language==="both"?"hindi":
+ language==="hindi"?"english":"both";
+ document.getElementById("langBtn").innerText=
+ language==="both"?"हिंदी + English":
+ language==="hindi"?"सिर्फ हिंदी":"English Only";
+ update();
 }
+
+function isFavorite(){
+ return favorites.some(f=>
+ f.category===category&&f.index===index);
+}
+
+function favoriteQuote(){
+ if(isFavorite()){
+  favorites=favorites.filter(f=>
+   !(f.category===category&&f.index===index));
+ }else{
+  favorites.push({category,index});
+ }
+ localStorage.setItem("sonaFavorites",JSON.stringify(favorites));
+ update();
+}
+
+function quoteText(){
+ return currentQuote()[0]+"\n\n"+currentQuote()[1]+"\n\n❤️ SONA QUOTES";
+}
+
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  alert("Copied successfully! ❤️");
+ }catch(e){
+  const t=document.createElement("textarea");
+  t.value=text;
+  document.body.appendChild(t);
+  t.select();
+  document.execCommand("copy");
+  t.remove();
+  alert("Copied!");
+ }
+}
+
 function copyQuote(){
- navigator.clipboard.writeText(
- document.getElementById("quote").innerText
- ).then(()=>alert("Quote copied!"))
- .catch(()=>alert("Copy unavailable"));
+ copyText(quoteText());
 }
+
+async function shareText(text){
+ if(navigator.share){
+  try{await navigator.share({title:"SONA QUOTES",text});}
+  catch(e){}
+ }else{
+  copyText(text);
+  alert("Quote copied. अब इसे कहीं भी Share कर सकते हो।");
+ }
+}
+
+function shareQuote(){
+ shareText(quoteText());
+}
+
+function shareDaily(){
+ shareText(
+ document.getElementById("dailyHi").innerText+"\n"+
+ document.getElementById("dailyEn").innerText+
+ "\n❤️ SONA QUOTES"
+ );
+}
+
+function showFavorites(){
+ const box=document.getElementById("results");
+ box.innerHTML="<h3 class='section-title'>❤️ My Favorite Quotes</h3>";
+ if(!favorites.length){
+  box.innerHTML+="<p>अभी कोई Favorite Quote नहीं है।</p>";
+  return;
+ }
+ favorites.forEach(f=>{
+  const q=data[f.category][f.index];
+  const div=document.createElement("div");
+  div.className="item";
+  const p=document.createElement("p");
+  p.innerText=q[0]+"\n"+q[1];
+  const b=document.createElement("button");
+  b.innerText="❤️ Remove";
+  b.onclick=()=>{
+   favorites=favorites.filter(x=>
+    !(x.category===f.category&&x.index===f.index));
+   localStorage.setItem("sonaFavorites",JSON.stringify(favorites));
+   showFavorites();
+  };
+  div.append(p,b);
+  box.appendChild(div);
+ });
+}
+
+function searchQuotes(){
+ const value=document.getElementById("search").value.toLowerCase();
+ const box=document.getElementById("results");
+ box.innerHTML="";
+ if(!value)return;
+ let count=0;
+ Object.keys(data).forEach(c=>{
+  data[c].forEach((q,i)=>{
+   if((q[0]+" "+q[1]).toLowerCase().includes(value)){
+    count++;
+    const div=document.createElement("div");
+    div.className="item";
+    const p=document.createElement("p");
+    p.innerText=q[0]+"\n"+q[1];
+    const b=document.createElement("button");
+    b.innerText="Open Quote";
+    b.onclick=()=>{
+     category=c;index=i;update();
+     window.scrollTo({top:350,behavior:"smooth"});
+    };
+    div.append(p,b);
+    box.appendChild(div);
+   }
+  });
+ });
+ if(!count)box.innerHTML="<p>कोई Quote नहीं मिला।</p>";
+}
+
+function dailyQuote(){
+ const all=Object.values(data).flat();
+ const day=Math.floor(Date.now()/86400000);
+ const q=all[day%all.length];
+ document.getElementById("dailyHi").innerText=q[0];
+ document.getElementById("dailyEn").innerText=q[1];
+}
+
+dailyQuote();
+update();
 </script>
 </body>
 </html>
+
