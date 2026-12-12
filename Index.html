@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sona Quotes</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ background:#b51220;padding:25px;
+ font-size:27px;font-weight:bold;
+}
+header p{font-size:13px}
+nav{padding:15px}
+button{
+ background:#b51220;color:white;
+ border:0;padding:11px 15px;
+ border-radius:20px;margin:5px;
+}
+.card{
+ margin:20px;padding:30px 18px;
+ background:#1b1b1b;border:1px solid #b51220;
+ border-radius:18px;
+}
+h2{color:#ff5260}
+#quote{font-size:23px;line-height:1.7}
+footer{color:#888;margin:35px}
+</style>
+</head>
+<body>
+
+<header>
+❤️ SONA QUOTES
+<p>शब्द जो दिल को छू जाएँ</p>
+</header>
+
+<nav>
+<button onclick="show('प्रेरणा')">प्रेरणा</button>
+<button onclick="show('महादेव')">महादेव</button>
+<button onclick="show('शायरी')">शायरी</button>
+<button onclick="show('ज़िंदगी')">ज़िंदगी</button>
+</nav>
+
+<div class="card">
+<h2 id="heading">प्रेरणा</h2>
+<p id="quote">छोटे कदम भी मंज़िल तक पहुँचाते हैं,
+बस चलते रहने का हौसला रखो।</p>
+<button onclick="nextQuote()">अगला विचार</button>
+<button onclick="copyQuote()">कॉपी करें</button>
+</div>
+
+<footer>Made with ❤️ by Sona</footer>
+
+<script>
+const data={
+"प्रेरणा":[
+"हार मत मानो, हर नया दिन एक नया अवसर है।",
+"सपने वही सच होते हैं जिनके लिए मेहनत की जाती है।"
+],
+"महादेव":[
+"मन में महादेव और दिल में विश्वास रखो।",
+"भोलेनाथ सही राह पर चलने की शक्ति देना।"
+],
+"शायरी":[
+"खामोशी भी कभी-कभी बहुत कुछ कहती है।",
+"मुस्कुराते रहो, सफर खूबसूरत बनेगा।"
+],
+"ज़िंदगी":[
+"ज़िंदगी हर दिन कुछ नया सिखाती है।",
+"सुकून छोटी-छोटी खुशियों में मिलता है।"
+]
+};
+let category="प्रेरणा";
+let index=0;
+
+function show(c){
+ category=c;
+ index=0;
+ update();
+}
+function nextQuote(){
+ index=(index+1)%data[category].length;
+ update();
+}
+function update(){
+ document.getElementById("heading").innerText=category;
+ document.getElementById("quote").innerText=data[category][index];
+}
+function copyQuote(){
+ navigator.clipboard.writeText(
+ document.getElementById("quote").innerText
+ ).then(()=>alert("Quote copied!"))
+ .catch(()=>alert("Copy unavailable"));
+}
+</script>
+</body>
+</html>
